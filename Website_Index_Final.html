@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirra Origins · Cardamom journey</title>
+<!-- Your site already loads Poppins; keep this line only if it doesn't on the page you paste into -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; height:100%; background:#F7F7F7; overflow:hidden; font-family:"Open Sans", Arial, sans-serif; }
+  .demo-gap { height: 60vh; display:flex; align-items:center; justify-content:center; color:#a4a4a4; font: 500 14px Poppins, sans-serif; letter-spacing:.1em; text-transform:uppercase; background:#fff; }
+
+/* =====================================================================
+   COPY FROM HERE ▼ (CSS) — Tirra Origins cardamom story section
+   Classes prefixed ts- so they won't clash with your theme.
+   ===================================================================== */
+.ts { --green:#038B45; --green-d:#027E3E; --ink:#1B1B1B; --grey:#5E5E5E; --light:#F7F7F7;
+  position:relative; height: 100vh; height:100svh; background: var(--light); }
+.ts-stage { position:relative; height:100%; overflow:hidden; }
+.ts-bar { position:absolute; left:0; bottom:0; height:3px; background: var(--green); width:0; z-index:3; }
+.ts-pp { position:absolute; right:18px; top:18px; z-index:3; width:38px; height:38px; border-radius:50%; border:1px solid rgba(27,27,27,.12); background:rgba(255,255,255,.85); backdrop-filter:blur(6px); cursor:pointer; font:600 12px Poppins,sans-serif; color:#1B1B1B; }
+.ts-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+
+.ts-cap { position:absolute; left: 6vw; top: 50%; max-width: min(31rem, 38vw); transform: translateY(-50%);
+  opacity:0; pointer-events:none; color: var(--ink); will-change: opacity, transform; }
+.ts-eyebrow { font: 600 12px/1 Poppins, sans-serif; letter-spacing:.22em; text-transform:uppercase; color: var(--green); display:flex; align-items:center; gap:10px; }
+.ts-eyebrow::before { content:""; width:28px; height:2px; background: currentColor; }
+.ts-cap h2 { font: 700 clamp(30px, 4.1vw, 60px)/1.05 Poppins, sans-serif; letter-spacing:.01em; margin: .45em 0 .4em; }
+.ts-cap p { font: 400 clamp(15px, 1.15vw, 18px)/1.65 "Open Sans", Arial, sans-serif; color: var(--grey); margin:0; }
+.ts-facts { display:flex; flex-wrap:wrap; gap: 8px; margin-top: 1.3em; }
+.ts-facts span { font: 600 12.5px/1 Poppins, sans-serif; padding: .7em 1em; border-radius: 999px; background: rgba(255,255,255,.75);
+  border: 1px solid rgba(27,27,27,.08); color: var(--ink); backdrop-filter: blur(6px); }
+.ts-facts em { font-style: italic; font-weight:500; }
+
+.ts-cal { margin-top: 1.4em; }
+.ts-cal-row { display:grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.ts-cal-row b { display:block; height: 34px; border-radius: 6px; position:relative; }
+.ts-cal-row b.pk { background: var(--green); } .ts-cal-row b.gd { background: #6dbb8c; } .ts-cal-row b.lw { background: rgba(255,255,255,.22); }
+.ts-cal-row b.now::after { content:""; position:absolute; left:50%; bottom:-9px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#fff; }
+.ts-cal-m { display:grid; grid-template-columns: repeat(12, 1fr); gap:4px; margin-top: 14px; font: 600 11px Poppins, sans-serif; text-align:center; color: rgba(255,255,255,.7); }
+.ts-cal-key { display:flex; flex-wrap:wrap; gap: 6px 16px; margin-top: 14px; font: 500 12.5px "Open Sans", sans-serif; color: rgba(255,255,255,.85); }
+.ts-cal-key i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+
+.ts-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top: 1.3em; }
+.ts-chips span { font: 600 13px/1 Poppins, sans-serif; padding:.75em 1.1em; border-radius:999px; background: rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); }
+
+.ts.is-dark .ts-cap { color:#fff; }
+.ts.is-dark .ts-cap p { color: rgba(255,255,255,.78); }
+.ts.is-dark .ts-eyebrow { color: #6fd39c; }
+
+/* processing strip */
+.ts-steps { position:absolute; left:50%; bottom: 26px; transform: translateX(-50%); display:flex; gap: 6px; padding: 6px;
+  background: rgba(255,255,255,.82); backdrop-filter: blur(10px); border-radius: 999px; border:1px solid rgba(27,27,27,.07);
+  opacity:0; transition: opacity .4s; pointer-events:none; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.ts-steps.show { opacity:1; }
+.ts-steps span { font: 600 12px/1 Poppins, sans-serif; color: #8a8a8a; padding: .75em 1em; border-radius: 999px; white-space:nowrap; transition: background .3s, color .3s; }
+.ts-steps span.done { color: var(--green); }
+.ts-steps span.on { background: var(--green); color:#fff; }
+
+.ts-hint { position:absolute; left:50%; bottom: 28px; transform: translateX(-50%); font: 600 11px Poppins, sans-serif; letter-spacing:.2em;
+  text-transform:uppercase; color: var(--ink); opacity:.6; transition: opacity .4s; }
+
+@media (max-width: 899px), (max-aspect-ratio: 11/10) {
+  .ts-cap { left: 6vw; right: 6vw; top: 7vh; transform:none; max-width:none; }
+  .ts-cap h2 { font-size: 29px; }
+  .ts-cap p { font-size: 14.5px; }
+  .ts-facts span { font-size: 11.5px; }
+  .ts-cal-row b { height: 26px; }
+  .ts-steps { bottom: 16px; gap: 2px; }
+  .ts-steps span { padding: 8px 6px; font-size: 0; }
+  .ts-steps span::before { content: attr(data-n); font-size: 11px; }
+  .ts-steps span.on { font-size: 11px; padding: 8px 12px; }
+  .ts-steps span.on::before { content: ""; }
+}
+/* COPY TO HERE ▲ (CSS) */
+</style>
+</head>
+<body>
+
+
+<!-- =================== COPY FROM HERE ▼ (HTML) =================== -->
+<section class="ts" aria-label="Tirra Origins green cardamom, from Idukki to the world">
+  <div class="ts-stage">
+    <canvas class="ts-canvas" aria-hidden="true"></canvas>
+
+    <div class="ts-cap" data-in="0" data-out="0.105">
+      <div class="ts-eyebrow">Origin</div>
+      <h2>Rooted in Idukki.</h2>
+      <p>Shade-grown on the evergreen slopes of Kerala's Western Ghats, where rain and forest soil shape every pod.</p>
+      <div class="ts-facts">
+        <span><em>Elettaria cardamomum</em></span><span>Idukki, Kerala, India</span><span>800 – 1,500 m</span>
+      </div>
+    </div>
+
+    <div class="ts-cap" data-abs="1" data-in="0.138" data-out="0.17">
+      <div class="ts-eyebrow">Sourcing</div>
+      <h2>Sourced three ways.</h2>
+      <p>From our own plantations, from partner farmers we work with directly, and through cardamom auctions.</p>
+      <div class="ts-facts"><span>Own plantations</span><span>Partner farmers</span><span>Auctions</span></div>
+    </div>
+
+    <div class="ts-cap" data-in="0.15" data-out="0.225">
+      <div class="ts-eyebrow">Harvest</div>
+      <h2>Picked by hand,<br>pod by pod.</h2>
+      <div class="ts-cal">
+        <div class="ts-cal-row"></div>
+        <div class="ts-cal-m"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+        <div class="ts-cal-key"><span><i style="background:#038B45"></i>Sep–Dec</span><span><i style="background:#6dbb8c"></i>Jan–Apr</span><span><i style="background:rgba(255,255,255,.3)"></i>May–Aug</span></div>
+      </div>
+    </div>
+
+    <div class="ts-cap" data-in="0.255" data-out="0.335">
+      <div class="ts-eyebrow">Processing</div>
+      <h2>Washed. Cured.<br>Winnowed.</h2>
+      <p>Slow curing locks in the deep green colour and essential oils. Rubbing and winnowing clear away every stalk and husk.</p>
+    </div>
+
+    <div class="ts-cap" data-in="0.365" data-out="0.44">
+      <div class="ts-eyebrow">Grading</div>
+      <h2>Graded to the<br>millimetre.</h2>
+      <p>Every lot is sieved by pod size in mm, then checked for bulk density: its litre weight in grams per litre. Fuller pods weigh more.</p>
+    </div>
+
+    <div class="ts-cap" data-in="0.47" data-out="0.535">
+      <div class="ts-eyebrow">Sorting</div>
+      <h2>Half a millimetre,<br>side by side.</h2>
+      <p>7.5, 8 and 8.5 mm at true proportion. Colour-sorting machines remove off-colour and split-open pods, then every lot is hand-sorted for uniformity before packing.</p>
+    </div>
+
+    <div class="ts-cap" data-in="0.565" data-out="0.625">
+      <div class="ts-eyebrow">Forms</div>
+      <h2>Whole. Ground.<br>Extracts.</h2>
+      <p>Graded whole pods, freshly ground cardamom, and cardamom oil and extracts.</p>
+    </div>
+
+    <div class="ts-cap" data-in="0.67" data-out="0.745">
+      <div class="ts-eyebrow">Packing</div>
+      <h2>Packed to order.</h2>
+      <p>1 kg and 5 kg pouches, gusset or standard. Master cartons of 10 and 20 kg. 25 kg and 50 kg woven PP/jute bags.</p>
+    </div>
+
+    <div class="ts-cap" data-in="0.79" data-out="0.86">
+      <div class="ts-eyebrow">Dispatch</div>
+      <h2>From our warehouse,<br>on the road.</h2>
+      <p>Domestic orders travel in the buyer's own vehicle or by courier: VRL, Delhivery, India Post, DHL, DTDC and more.</p>
+    </div>
+
+    <div class="ts-cap" data-in="0.895" data-out="0.93">
+      <div class="ts-eyebrow">Bulk freight</div>
+      <h2>Truck to port.<br>Truck to airport.</h2>
+      <p>Full containers go by sea. Air freight carries shipments of every size, from cartons to bulk pallets, when speed matters.</p>
+    </div>
+
+    <div class="ts-cap" data-in="0.965" data-out="1.01">
+      <div class="ts-eyebrow">Export</div>
+      <h2>Kerala to<br>the world.</h2>
+      <p>By sea and by air, from Idukki to buyers across the globe.</p>
+      <div class="ts-chips"><span>India</span><span>Middle East</span><span>North America</span><span>Europe &amp; UK</span><span>Asia &amp; SE Asia</span><span>Australia &amp; NZ</span></div>
+    </div>
+
+    <div class="ts-steps" aria-hidden="true">
+      <span data-n="1">Hand-picking</span><span data-n="2">Washing</span><span data-n="3">Curing</span><span data-n="4">Rubbing &amp; winnowing</span>
+      <span data-n="5">Sieve grading</span><span data-n="6">Sorting</span><span data-n="7">Packing</span>
+    </div>
+    <div class="ts-hint"></div>
+    <div class="ts-bar"></div><button class="ts-pp" type="button" aria-label="Pause">❚❚</button>
+  </div>
+</section>
+<!-- =================== COPY TO HERE ▲ (HTML) =================== -->
+
+
+<script>
+/* =================== COPY FROM HERE ▼ (JS) =================== */
+(function () {
+  const sec = document.querySelector('.ts');
+  if (!sec) return;
+  const stage = sec.querySelector('.ts-stage');
+  const cv = sec.querySelector('.ts-canvas');
+  const ctx = cv.getContext('2d');
+  const caps = [...sec.querySelectorAll('.ts-cap')];
+  const stepsEl = sec.querySelector('.ts-steps');
+  const steps = [...stepsEl.children];
+  const hint = sec.querySelector('.ts-hint');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobileMQ = matchMedia('(max-width: 899px), (max-aspect-ratio: 11/10)');
+
+  const GREEN = '#038B45', INK = '#1B1B1B', LIGHT = '#F7F7F7';
+  const FONT = 'Poppins, system-ui, sans-serif';
+
+  // ---- season calendar (edit: pk = peak, gd = good, lw = low) ----
+  const cal = ['gd','gd','gd','gd','lw','lw','lw','lw','pk','pk','pk','pk'];
+  const nowM = new Date().getMonth();
+  sec.querySelector('.ts-cal-row').innerHTML = cal.map((c, i) => `<b class="${c}${i === nowM ? ' now' : ''}"></b>`).join('');
+
+  let W = 0, H = 0, dpr = 1, u = 1, LB = 0, wide = true, target = 0, cur = 0, visible = true;
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ss = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+  function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  // focal point of the visuals (right of the captions on desktop, below them on phones)
+  const FX = () => wide ? LB + (W - LB) * 0.5 : W * 0.5;
+  const FY = () => wide ? H * 0.52 : H * 0.63;
+
+  /* ------------------------------------------------------------------ */
+  /*  Primitives                                                         */
+  /* ------------------------------------------------------------------ */
+  function pod(x, y, w, ang, tone = 0, alpha = 1, shadow = true, hue = 0) {
+    if (alpha <= 0.003 || w <= 0.2) return;
+    const L = w * 2.05;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.globalAlpha *= alpha;
+    if (shadow) { ctx.fillStyle = 'rgba(20,30,10,0.18)'; ctx.beginPath(); ctx.ellipse(w * .12, w * .26, L * .5, w * .44, 0, 0, 7); ctx.fill(); }
+    ctx.beginPath(); ctx.moveTo(-L / 2, 0);
+    ctx.bezierCurveTo(-L * .42, -w * .67, L * .30, -w * .70, L / 2, 0);
+    ctx.bezierCurveTo(L * .30, w * .70, -L * .42, w * .67, -L / 2, 0);
+    const g = ctx.createLinearGradient(0, -w * .5, 0, w * .5), k = tone;
+    g.addColorStop(0, `hsl(${84 + k * 12 + hue},${50 + k * 10}%,${60 + k * 14}%)`);
+    g.addColorStop(.45, `hsl(${92 + k * 10 + hue},${46 + k * 8}%,${40 + k * 10}%)`);
+    g.addColorStop(1, `hsl(${100 + hue},${48}%,${22 + k * 6}%)`);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.save(); ctx.clip();
+    ctx.strokeStyle = 'rgba(25,50,10,0.33)'; ctx.lineWidth = Math.max(.6, w * .032);
+    for (const r of [-.36, .08, .44]) { ctx.beginPath(); ctx.moveTo(-L * .49, 0); ctx.quadraticCurveTo(0, r * w * 1.15, L * .49, 0); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(255,255,230,0.24)'; ctx.beginPath(); ctx.ellipse(-L * .06, -w * .25, L * .27, w * .07, -.04, 0, 7); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = '#86683a'; ctx.beginPath(); ctx.ellipse(L / 2 + w * .06, 0, w * .12, w * .055, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(60,45,20,.6)'; ctx.beginPath(); ctx.arc(-L / 2 + w * .03, 0, w * .035, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  function splitPod(x, y, w, ang, alpha = 1) {
+    if (alpha <= 0.003) return;
+    pod(x, y, w, ang, -.08, alpha, false, -10);
+    const L = w * 2.05;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.globalAlpha *= alpha;
+    // the opened seam, with seeds showing
+    ctx.fillStyle = '#3a2814'; ctx.beginPath(); ctx.ellipse(-L * .02, -w * .02, L * .36, w * .2, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#6b4a28';
+    for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.ellipse(i * L * .09, (i % 2 ? .05 : -.07) * w, L * .045, w * .08, 0, 0, 7); ctx.fill(); }
+    ctx.strokeStyle = '#c9d98f'; ctx.lineWidth = Math.max(.6, w * .05);
+    ctx.beginPath(); ctx.ellipse(-L * .02, -w * .02, L * .36, w * .2, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+    ctx.restore();
+  }
+  function leaf(x, y, len, wid, ang, c1, c2, alpha = 1) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.globalAlpha *= alpha;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * .45, -wid, len, 0); ctx.quadraticCurveTo(len * .45, wid, 0, 0);
+    const g = ctx.createLinearGradient(0, -wid, 0, wid); g.addColorStop(0, c1); g.addColorStop(1, c2);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = Math.max(.6, wid * .06);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * .5, -wid * .08, len * .96, 0); ctx.stroke();
+    ctx.restore();
+  }
+  function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function text(str, x, y, size, weight = 600, color = INK, align = 'center', alpha = 1, ls = 0) {
+    ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle';
+    ctx.font = `${weight} ${size}px ${FONT}`; if ('letterSpacing' in ctx) ctx.letterSpacing = ls + 'px';
+    ctx.fillText(str, x, y); ctx.restore();
+  }
+  function fitText(str, x, y, maxW, size, weight, color, ls = 0) {
+    ctx.save(); ctx.font = `${weight} ${size}px ${FONT}`; if ('letterSpacing' in ctx) ctx.letterSpacing = ls + 'px';
+    const w = ctx.measureText(str).width; ctx.restore();
+    const fs = w > maxW ? size * maxW / w : size; if (fs < 4.5) return;
+    text(str, x, y, fs, weight, color, 'center', 1, ls * fs / size);
+  }
+  function pill(str, x, y, size, bg, fg, alpha = 1) {
+    ctx.save(); ctx.globalAlpha *= alpha; ctx.font = `600 ${size}px ${FONT}`;
+    const w = ctx.measureText(str).width + size * 1.6, h = size * 2.1;
+    ctx.fillStyle = bg; rrect(x - w / 2, y - h / 2, w, h, h / 2); ctx.fill(); ctx.restore();
+    text(str, x, y + size * .04, size, 600, fg, 'center', alpha);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene A — the hills of Idukki                                      */
+  /* ------------------------------------------------------------------ */
+  let trees = [], mist = [], clumps = [];
+  function buildScene() {
+    const R = rng(11); trees = [];
+    for (let k = 2; k <= 3; k++) { const n = 10 + k * 3; for (let i = 0; i < n; i++) trees.push({ k, fx: -0.25 + i / n * 1.5 + R() * 0.05, s: .75 + R() * .5 }); }
+    mist = Array.from({ length: 7 }, (_, i) => ({ k: i % 3, seed: R(), sp: .5 + R(), y: R() }));
+    clumps = Array.from({ length: 16 }, () => ({ fx: -0.2 + R() * 1.4, s: .7 + R() * .6 }));
+  }
+  const ridge = (k, x) => {
+    const b = H * (0.36 + 0.115 * k), f = x / W;
+    return b - H * (0.05 + 0.018 * k) * (0.6 * Math.sin(f * 3.1 + k * 1.3) + 0.4 * Math.sin(f * 7.3 + k * 2.1)) - H * 0.07 * Math.max(0, Math.sin(f * 1.7 + k * .9));
+  };
+  const HILL = ['#cfe2d4', '#a6c8af', '#73a37f', '#3f7c51', '#1d5533'];
+  function sceneHills(p, time) {
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#dcebe0'); g.addColorStop(.55, '#f1f5ef'); g.addColorStop(1, '#eef3ec');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const sg = ctx.createRadialGradient(W * .78, H * .2, 0, W * .78, H * .2, H * .55);
+    sg.addColorStop(0, 'rgba(255,250,228,.95)'); sg.addColorStop(1, 'rgba(255,250,228,0)'); ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+
+    const zoom = 1 + ease(seg(p, .15, 1)) * 1.5, fx = FX(), fy = H * .7;
+    for (let k = 0; k < 5; k++) {
+      const zk = 1 + (zoom - 1) * (0.15 + 0.85 * (k / 4) ** 1.3);
+      ctx.save(); ctx.translate(fx, fy); ctx.scale(zk, zk); ctx.translate(-fx, -fy);
+      ctx.beginPath(); ctx.moveTo(-W, H * 2);
+      for (let x = -W; x <= W * 2; x += W / 90) ctx.lineTo(x, ridge(k, x));
+      ctx.lineTo(W * 2, H * 2); ctx.closePath();
+      const lg = ctx.createLinearGradient(0, H * .3, 0, H); lg.addColorStop(0, HILL[k]); lg.addColorStop(1, k < 4 ? HILL[k + 1] : '#123a22');
+      ctx.fillStyle = lg; ctx.fill();
+      // shade trees
+      trees.filter(tr => tr.k === k).forEach(tr => {
+        const x = tr.fx * W, y = ridge(k, x) + H * .01, s = H * (0.016 + 0.011 * (k - 1)) * tr.s;
+        const c = k === 4 ? '#163f27' : k === 3 ? '#2b6440' : '#4d8a5f';
+        ctx.strokeStyle = c; ctx.lineWidth = s * .09; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + s * .1, y - s * 2.6); ctx.stroke();
+        ctx.fillStyle = c;
+        [[0, -2.75, .95, .5], [-.55, -2.45, .6, .38], [.6, -2.5, .62, .4], [.1, -3.1, .55, .35]].forEach(([dx, dy, rx, ry]) => {
+          ctx.beginPath(); ctx.ellipse(x + s * dx + s * .1, y + s * dy, s * rx, s * ry, 0, 0, 7); ctx.fill(); });
+      });
+      // cardamom clumps in the understorey
+      if (k === 4) clumps.forEach(cl => {
+        const x = cl.fx * W, y = ridge(4, x) + H * .03, s = H * .05 * cl.s;
+        for (let i = 0; i < 7; i++) leaf(x, y, s * (1.6 + (i % 3) * .3), s * .16, -Math.PI / 2 + (i - 3) * .32 + Math.sin(time * .8 + i + cl.fx * 9) * .03, '#4f9a5a', '#21613a');
+      });
+      ctx.restore();
+      // drifting mist between layers
+      if (k === 1 || k === 2 || k === 3) mist.filter(m => m.k === k - 1).forEach(m => {
+        const mx = (((m.seed + time * 0.008 * m.sp) % 1.6) - 0.3) * W, my = ridge(k, mx) + H * .02;
+        const mg = ctx.createRadialGradient(mx, my, 0, mx, my, W * .32);
+        mg.addColorStop(0, 'rgba(255,255,255,.55)'); mg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.save(); ctx.translate(mx, my); ctx.scale(1, .16); ctx.translate(-mx, -my); ctx.fillStyle = mg; ctx.fillRect(mx - W * .32, my - W * .32, W * .64, W * .64); ctx.restore();
+      });
+    }
+    // altitude marker
+    const a = ss(.008, .03, T) * (1 - ss(.085, .105, T));
+    if (a > 0) {
+      const x = wide ? W * .93 : W * .9, y1 = H * .3, y2 = H * .62;
+      ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(27,27,27,.55)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+      [y1, y2].forEach(y => { ctx.beginPath(); ctx.moveTo(x - 6, y); ctx.lineTo(x + 6, y); ctx.stroke(); });
+      ctx.restore();
+      text('1,500 m', x - 12, y1, 13, 700, INK, 'right', a); text('800 m', x - 12, y2, 13, 700, INK, 'right', a);
+      if (wide) pill('IDUKKI · KERALA', FX(), H * .2, 12, 'rgba(27,27,27,.85)', '#fff', a);
+    }
+    // sourcing pins: own farm, partner farmers, auctions
+    const PINS = [['OWN PLANTATIONS', .12, 2], ['PARTNER FARMERS', .5, 3], ['AUCTIONS', .9, 2]];
+    PINS.forEach(([label, f, k], i) => {
+      const pa = ss(.118 + i * .008, .13 + i * .008, T) * (1 - ss(.178, .19, T)); if (pa <= 0) return;
+      const zk = 1 + (zoom - 1) * (0.15 + 0.85 * (k / 4) ** 1.3);
+      const xt = wide ? LB + (W - LB) * (.12 + f * .76) : W * (.14 + f * .72), x0 = fx + (xt - fx) / zk, y0 = ridge(k, x0) + H * .005;
+      const x = fx + (x0 - fx) * zk, y = fy + (y0 - fy) * zk, r = wide ? 1.6 * u : 2.4 * u, drop = (1 - ease(pa)) * 3 * u;
+      ctx.save(); ctx.globalAlpha = pa;
+      ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(x, y, r * .8, r * .25, 0, 0, 7); ctx.fill();
+      ctx.translate(x, y - drop);
+      ctx.fillStyle = GREEN; ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-r * .2, -r * .9, -r * 1.1, -r * 1.3, -r * 1.1, -r * 2.2);
+      ctx.arc(0, -r * 2.2, r * 1.1, Math.PI, 0); ctx.bezierCurveTo(r * 1.1, -r * 1.3, r * .2, -r * .9, 0, 0); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, -r * 2.2, r * .45, 0, 7); ctx.fill();
+      ctx.restore();
+      pill(label, x, y - drop - r * 4.5, wide ? 12 : 10, 'rgba(27,27,27,.88)', '#fff', pa);
+    });
+    // soft scrim so the caption stays readable over the hills
+    const sc = wide ? ctx.createLinearGradient(0, 0, W * .5, 0) : ctx.createLinearGradient(0, 0, 0, H * .5);
+    sc.addColorStop(0, 'rgba(247,247,244,.92)'); sc.addColorStop(.6, 'rgba(247,247,244,.6)'); sc.addColorStop(1, 'rgba(247,247,244,0)');
+    ctx.fillStyle = sc; ctx.fillRect(0, 0, W, H);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene B — the cardamom panicle, one pod is picked                  */
+  /* ------------------------------------------------------------------ */
+  const BIG = () => wide ? Math.min(W, H) * 0.25 : Math.min(W, H) * 0.3;      // hero pod width at full size
+  const HERO_ANG = -0.35;
+  function panicle(p) {
+    const s = lerp(.55, 1, ease(seg(p, 0, .45))), cx = FX(), cy = FY();
+    const P = (x, y) => [cx + x * u * s, cy + y * u * s];
+    return { s, P, pods: [[.08, -1], [.2, 1], [.33, -1], [.46, 1], [.6, -1], [.73, 1], [.86, -1]].map(([t, side], i) => {
+      const x0 = -48, y0 = 26, xc = -5, yc = 40, x1 = 42, y1 = 12;
+      const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * xc + t * t * x1, y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * yc + t * t * y1;
+      const ang = side * .9 - .3 + (i % 2 ? .15 : -.1);
+      return { bx: x, by: y, x: x + Math.cos(ang - Math.PI / 2 * side) * 5, y: y - 5.5 * (side > 0 ? -1 : 1) - 3, ang: ang * .6 - .2, w: 6.6 + (i % 3) * .5, hero: i === 4 };
+    }) };
+  }
+  function scenePanicle(p, time) {
+    const g = ctx.createRadialGradient(FX(), FY(), 0, FX(), FY(), Math.max(W, H) * .8);
+    g.addColorStop(0, '#2c5a38'); g.addColorStop(.6, '#163a24'); g.addColorStop(1, '#0c2416');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // soft background leaves
+    const R = rng(5);
+    for (let i = 0; i < 14; i++) {
+      const x = R() * W, y = R() * H, l = (25 + R() * 30) * u, a = R() * 6.28;
+      leaf(x, y, l, l * .14, a + Math.sin(time * .5 + i) * .03, 'rgba(70,130,80,.35)', 'rgba(20,60,35,.35)');
+    }
+    const pan = panicle(p), pick = ease(seg(p, .5, .95));
+    ctx.save(); ctx.globalAlpha = 1 - pick * .65;
+    // stem
+    ctx.strokeStyle = '#6b6a3a'; ctx.lineWidth = 1.4 * u * pan.s; ctx.lineCap = 'round';
+    ctx.beginPath(); const a0 = pan.P(-48, 26), ac = pan.P(-5, 40), a1 = pan.P(42, 12);
+    ctx.moveTo(a0[0], a0[1]); ctx.quadraticCurveTo(ac[0], ac[1], a1[0], a1[1]); ctx.stroke();
+    pan.pods.forEach(pd => { if (pd.hero) return;
+      const [bx, by] = pan.P(pd.bx, pd.by), [x, y] = pan.P(pd.x, pd.y);
+      ctx.lineWidth = .7 * u * pan.s; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(x, y); ctx.stroke();
+      pod(x, y, pd.w * u * pan.s, pd.ang, .05, 1);
+    });
+    ctx.restore();
+    // big foreground leaves framing the shot
+    leaf(-5 * u, H + 4 * u, 70 * u, 9 * u, -0.75 + Math.sin(time * .6) * .02, '#3f8a4f', '#174a2a', .95);
+    leaf(W + 4 * u, H * .1, 60 * u, 8 * u, Math.PI + .5 + Math.sin(time * .5 + 1) * .02, '#3f8a4f', '#174a2a', .9);
+    // hero pod: lifted out of the cluster to full size
+    const hp = pan.pods[4], [hx, hy] = pan.P(hp.x, hp.y);
+    const [bx, by] = pan.P(hp.bx, hp.by);
+    if (pick < .2) { ctx.strokeStyle = '#6b6a3a'; ctx.lineWidth = .7 * u * pan.s; ctx.globalAlpha = 1 - pick * 5; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(hx, hy); ctx.stroke(); ctx.globalAlpha = 1; }
+    pod(lerp(hx, FX(), pick), lerp(hy, FY(), pick) - Math.sin(pick * Math.PI) * 6 * u, lerp(hp.w * u * pan.s, BIG(), pick), lerp(hp.ang, HERO_ANG, pick), .05 * (1 - pick), 1);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene C — washing, curing, winnowing                               */
+  /* ------------------------------------------------------------------ */
+  function sceneProcess(p, time) {
+    const cure = ss(.3, .45, p) * (1 - ss(.66, .8, p));
+    ctx.fillStyle = `rgb(${Math.round(lerp(247, 244, cure))},${Math.round(lerp(247, 233, cure))},${Math.round(lerp(247, 214, cure))})`;
+    ctx.fillRect(0, 0, W, H);
+    const cx = FX(), cy = FY(), w = BIG(), ang = HERO_ANG + Math.sin(time * .7) * .03;
+    if (cure > 0) { const rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, w * 3.2);
+      rg.addColorStop(0, `rgba(236,150,46,${.42 * cure})`); rg.addColorStop(1, 'rgba(236,150,46,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H); }
+    // washing: falling water
+    const wash = 1 - ss(.24, .34, p);
+    if (wash > 0) { const R = rng(3); ctx.strokeStyle = `rgba(80,150,200,${.45 * wash})`; ctx.lineWidth = Math.max(1, u * .25); ctx.lineCap = 'round';
+      for (let i = 0; i < 46; i++) { const x = cx + (R() - .5) * w * 4, sp = .6 + R(), y0 = wide ? -H * .1 : H * .4, y = y0 + ((R() + time * .5 * sp) % 1) * (H * 1.1 - y0);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - u * .3, y + u * 2.6); ctx.stroke(); } }
+    // curing: heat shimmer
+    if (cure > 0) { ctx.strokeStyle = `rgba(190,110,30,${.35 * cure})`; ctx.lineWidth = Math.max(1, u * .3);
+      for (let i = 0; i < 6; i++) { const x0 = cx + (i - 2.5) * w * .45; ctx.beginPath();
+        for (let y = 0; y < w * (wide ? 1.6 : .9); y += 4) { const yy = cy - w * .9 - y, xx = x0 + Math.sin(y * .05 - time * 3 + i) * u * .9; y ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); } }
+    // winnowing: wind lines + chaff
+    const win = ss(.62, .72, p);
+    if (win > 0) {
+      ctx.strokeStyle = `rgba(27,27,27,${.12 * win})`; ctx.lineWidth = 1.2;
+      for (let i = 0; i < 9; i++) { const y = cy + (i - 4) * w * .28, ph = (time * .6 + i * .37) % 1, x = lerp(cx - w * 2.6, cx + w * 3, ph);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w * .8, y); ctx.stroke(); }
+      const R = rng(9);
+      for (let i = 0; i < 60; i++) { const f = (R() + time * .35) % 1, a0 = R() * 6.28;
+        const x = cx + Math.cos(a0) * w * .6 + f * w * 3.2, y = cy + Math.sin(a0) * w * .3 - f * w * .8 + Math.sin(f * 9 + i) * u;
+        ctx.save(); ctx.globalAlpha = win * (1 - f) * .9; ctx.translate(x, y); ctx.rotate(f * 8 + i); ctx.fillStyle = i % 3 ? '#c9a96e' : '#a6874f';
+        ctx.beginPath(); ctx.ellipse(0, 0, u * .7, u * .25, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    }
+    pod(cx, cy, w, ang, -0.22 * ss(.3, .6, p), 1);
+    // water beads on the pod
+    if (wash > 0) { const R = rng(4); ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+      for (let i = 0; i < 14; i++) { const x = (R() - .5) * w * 1.5, y = (R() - .5) * w * .6, r = u * (.35 + R() * .5);
+        ctx.fillStyle = `rgba(220,240,255,${.55 * wash})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+        ctx.fillStyle = `rgba(255,255,255,${.9 * wash})`; ctx.beginPath(); ctx.arc(x - r * .3, y - r * .3, r * .3, 0, 7); ctx.fill(); }
+      ctx.restore(); }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene D — sieve grading + litre weight                             */
+  /* ------------------------------------------------------------------ */
+  function sieveGeom() { const R = 27 * u, JW = 11 * u, gw = 2.2 * R + 5 * u + JW, sx = FX() - gw / 2 + 1.1 * R; return { sx, sy: FY(), R, JW, jx: sx + 1.1 * R + 5 * u + JW / 2 }; }
+  function sceneSieve(p, time) {
+    ctx.fillStyle = LIGHT; ctx.fillRect(0, 0, W, H);
+    const { sx, sy, R, JW, jx } = sieveGeom(), a = ss(.02, .28, p), sc = lerp(.82, 1, ease(seg(p, .02, .35)));
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(sx, sy); ctx.scale(sc, sc);
+    ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(R * .04, R * .1, R * 1.1, R * 1.1, 0, 0, 7); ctx.fill();
+    const rim = ctx.createRadialGradient(0, 0, R * .92, 0, 0, R * 1.1); rim.addColorStop(0, '#7d5c2e'); rim.addColorStop(.5, '#c9a25f'); rim.addColorStop(1, '#6f5128');
+    ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(0, 0, R * 1.1, 0, 7); ctx.fill();
+    const pl = ctx.createLinearGradient(-R, -R, R, R); pl.addColorStop(0, '#e4e4de'); pl.addColorStop(.5, '#bdbeb6'); pl.addColorStop(1, '#9d9e96');
+    ctx.fillStyle = pl; ctx.beginPath(); ctx.arc(0, 0, R * .95, 0, 7); ctx.fill();
+    const pitch = R * .2, hr = R * .07, rowH = pitch * .866;
+    for (let r = -6; r <= 6; r++) for (let c = -6; c <= 6; c++) { const hx = c * pitch + (r & 1 ? pitch / 2 : 0), hy = r * rowH;
+      if (hx * hx + hy * hy > (R * .88) ** 2) continue;
+      ctx.fillStyle = '#26251f'; ctx.beginPath(); ctx.arc(hx, hy, hr, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(hx, hy, hr * 1.05, .2 * Math.PI, .8 * Math.PI); ctx.stroke(); }
+    ctx.restore();
+    // pods dropping onto the sieve: small ones fall through, bold ones stay
+    const podW = hr * 2 * 1.08, R2 = rng(21);
+    for (let i = 0; i < 12; i++) {
+      const small = i % 3 === 1, t0 = .3 + i * .035, f = seg(p, t0, t0 + .12), a0 = R2() * 6.28, rr = R2() * R * .7;
+      if (f <= 0) continue;
+      const lx = sx + Math.cos(a0) * rr, ly = sy + Math.sin(a0) * rr * .9, ang = R2() * 3;
+      const y = lerp(sy - R * 1.6, ly, ease(f)), through = small ? seg(p, t0 + .12, t0 + .2) : 0;
+      pod(lx, y, (small ? podW * .7 : podW) * (1 - through * .8), ang, 0, (1 - through) * clamp(f * 4), !small);
+    }
+    // hero pod settles at the centre
+    const land = ease(seg(p, 0, .32));
+    pod(lerp(FX(), sx, land), lerp(FY(), sy, land), lerp(BIG(), podW, land), lerp(HERO_ANG, -.5, land), -.1, 1);
+    pill('8 mm SIEVE', sx, sy - R * 1.27, wide ? 13 : 11, INK, '#fff', ss(.25, .4, p));
+    // litre jar on a scale
+    const ja = ss(.35, .5, p);
+    if (ja > 0) {
+      const JH = 24 * u, base = sy + JH * .55, top = base - JH;
+      ctx.save(); ctx.globalAlpha = ja;
+      ctx.fillStyle = INK; rrect(jx - JW * .85, base, JW * 1.7, JW * .5, JW * .1); ctx.fill();
+      const done = p > .86;
+      ctx.fillStyle = '#0b2b19'; rrect(jx - JW * .5, base + JW * .1, JW, JW * .28, 3); ctx.fill();
+      text(done ? 'g / L ✓' : 'WEIGHING', jx, base + JW * .245, Math.max(8, JW * .15), 700, '#5df59a', 'center', 1);
+      const fill = ease(seg(p, .45, .86));
+      ctx.save(); rrect(jx - JW / 2, top, JW, JH, JW * .12); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(jx - JW / 2, top, JW, JH);
+      const R3 = rng(31), lvl = base - JH * .82 * fill;
+      for (let i = 0; i < 70; i++) { const y = base - (i / 70) * JH * .84; if (y < lvl) break; pod(jx + (R3() - .5) * JW * .8, y, JW * .2, R3() * 6, (R3() - .5) * .3, 1, false); }
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(27,27,27,.45)'; ctx.lineWidth = 1.5; rrect(jx - JW / 2, top, JW, JH, JW * .12); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(jx - JW * .38, top + JH * .06, JW * .07, JH * .85);
+      const ly = base - JH * .82; ctx.strokeStyle = GREEN; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(jx - JW / 2 - 4, ly); ctx.lineTo(jx + JW / 2 + 4, ly); ctx.stroke();
+      ctx.restore();
+      text('1 L', jx - JW / 2 - 8, ly, 13, 700, GREEN, 'right', ja);
+      text('LITRE WEIGHT', jx, top - 16, wide ? 12 : 10, 700, INK, 'center', ja, 1.5);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene E — 7.5 / 8 / 8.5 mm on a ruler                              */
+  /* ------------------------------------------------------------------ */
+  function compareGeom() { const k = wide ? .95 * u : 1.05 * u; return { ex: FX(), ey: wide ? H * .5 : H * .62, k, gap: (wide ? 20 : 26) * k }; }
+  function sceneCompare(p, time) {
+    const bg = ctx.createRadialGradient(FX(), H * .5, 0, FX(), H * .5, Math.max(W, H) * .75);
+    bg.addColorStop(0, '#eef7f0'); bg.addColorStop(1, '#d7ecdd'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const { ex, ey: ey0, k, gap } = compareGeom(), sa = ss(.1, .3, p), slide = ease(seg(p, .1, .35));
+    const lift = ease(seg(p, .42, .58)) * 12 * k, ey = ey0 - lift;
+    // ruler
+    ctx.save(); ctx.globalAlpha = sa; const ry = ey + 14 * k;
+    ctx.strokeStyle = 'rgba(27,27,27,.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ex - 40 * k, ry); ctx.lineTo(ex + 40 * k, ry); ctx.stroke();
+    for (let m = -40; m <= 40; m++) { const h = m % 10 === 0 ? 3 : m % 5 === 0 ? 2 : 1.1; ctx.beginPath(); ctx.moveTo(ex + m * k, ry); ctx.lineTo(ex + m * k, ry + h * k); ctx.stroke(); }
+    ctx.restore();
+    for (let m = -40; m <= 40; m += 10) text(String(m + 40), ex + m * k, ry + 6 * k, Math.max(9, 2.2 * k), 600, 'rgba(27,27,27,.6)', 'center', sa);
+    const ws = [7.5, 8, 8.5], xs = [-1, 0, 1].map(i => ex + i * lerp(gap * 3, gap, slide));
+    ws.forEach((w, i) => {
+      if (i !== 1) pod(xs[i], ey, w * k, -Math.PI / 2, i ? -.1 : .1, sa);
+      const top = ey - w * k * 1.02 - 3 * k, hw = w * k / 2, col = i === 1 ? GREEN : 'rgba(27,27,27,.55)';
+      ctx.save(); ctx.globalAlpha = sa; ctx.strokeStyle = col; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(xs[i] - hw, top + k); ctx.lineTo(xs[i] - hw, top); ctx.lineTo(xs[i] + hw, top); ctx.lineTo(xs[i] + hw, top + k); ctx.stroke(); ctx.restore();
+      if (i === 1) pill('8 mm', xs[i], top - 3.4 * k, Math.max(11, 2.2 * k), GREEN, '#fff', sa);
+      else text(w + ' mm', xs[i], top - 3.4 * k, Math.max(11, 2.2 * k), 700, INK, 'center', sa);
+    });
+    const { sx, sy, R } = sieveGeom(), tr = ease(seg(p, 0, .28));
+    pod(lerp(sx, xs[1], tr), lerp(sy, ey, tr), lerp(R * .07 * 2 * 1.08, 8 * k, tr), lerp(-.5, -Math.PI / 2, tr), 0, 1);
+
+    // colour sorter: pods ride a belt, an optical scanner checks colour, off-colour pods are blown off
+    const ba = ss(.45, .6, p);
+    if (ba > 0) {
+      const by = ey0 + 30 * k, x0 = ex - 42 * k, x1 = ex + 42 * k, scx = ex - 4 * k, pw = 3.6 * k;
+      ctx.save(); ctx.globalAlpha = ba;
+      ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.fillRect(x0, by + 2.4 * k, x1 - x0, 1.2 * k);
+      ctx.fillStyle = '#2b2b2b'; rrect(x0, by, x1 - x0, 2.2 * k, 1.1 * k); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.15)'; ctx.lineWidth = 1; ctx.setLineDash([4, 6]); ctx.lineDashOffset = -time * 40;
+      ctx.beginPath(); ctx.moveTo(x0 + k, by + 1.1 * k); ctx.lineTo(x1 - k, by + 1.1 * k); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      // pods on the belt
+      const N = 14, span = x1 - x0;
+      for (let i = 0; i < N; i++) {
+        const f = (i / N + time * .07) % 1, x = x0 + f * span, off = i % 4 === 1;
+        let y = by - pw * .45, a = ba * clamp(f * 8) * clamp((1 - f) * 8), ang = 0;
+        if (off && x > scx + 2 * k) { const q = (x - scx - 2 * k) / (span * .35); y -= q * 16 * k; ang = -q * 4; a *= clamp(1 - q * 1.1); }
+        const split = off && Math.floor(i / 4) % 2 === 0;
+        if (a > .01) { if (split) splitPod(x, y, pw * 1.05, ang, a); else pod(x, y, pw, ang, off ? -.05 : 0, a, false, off ? -48 : 0); }
+      }
+      // scanner housing + beam
+      ctx.save(); ctx.globalAlpha = ba;
+      ctx.fillStyle = INK; rrect(scx - 5 * k, by - 11 * k, 10 * k, 5 * k, 1.2 * k); ctx.fill();
+      ctx.fillStyle = GREEN; ctx.fillRect(scx - 5 * k, by - 6.4 * k, 10 * k, .5 * k);
+      const beam = .45 + .35 * Math.sin(time * 9);
+      const bgd = ctx.createLinearGradient(0, by - 6 * k, 0, by); bgd.addColorStop(0, `rgba(80,230,150,${beam})`); bgd.addColorStop(1, 'rgba(80,230,150,0)');
+      ctx.fillStyle = bgd; ctx.beginPath(); ctx.moveTo(scx - .6 * k, by - 6 * k); ctx.lineTo(scx + .6 * k, by - 6 * k); ctx.lineTo(scx + 2.4 * k, by); ctx.lineTo(scx - 2.4 * k, by); ctx.fill();
+      // air-jet puffs where rejects leave the belt
+      for (let j = 0; j < 3; j++) { const f = (time * 1.6 + j / 3) % 1; ctx.fillStyle = `rgba(27,27,27,${.12 * (1 - f)})`;
+        ctx.beginPath(); ctx.arc(scx + 4 * k + f * 2 * k, by - 1.5 * k - f * 4 * k, k * (.4 + f * .8), 0, 7); ctx.fill(); }
+      ctx.restore();
+      pill('COLOUR SORTER', scx, by - 14 * k, Math.max(10, 1.9 * k), INK, '#fff', ba);
+      text('off-colour & split pods removed', scx + 6 * k, by + 6 * k, Math.max(9, 1.6 * k), 600, '#8a6a2a', 'left', ba * ss(.6, .7, p));
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene F — whole, ground, extracts                                  */
+  /* ------------------------------------------------------------------ */
+  function sceneForms(p, time) {
+    const g = ctx.createRadialGradient(FX(), FY(), 0, FX(), FY(), Math.max(W, H) * .7); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#ececec');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const G = wide ? 29 * u : 32 * u, base = wide ? H * .66 : H * .72, cx = FX(), xs = [cx - G, cx, cx + G], rx = wide ? 12 * u : 13 * u;
+    const ap = [ss(.18, .4, p), ss(.05, .25, p), ss(.3, .52, p)];
+    xs.forEach((x, i) => {
+      const a = ap[i]; if (a <= 0) return; const y = base + (1 - a) * 4 * u;
+      ctx.save(); ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgba(0,0,0,.1)'; ctx.beginPath(); ctx.ellipse(x, y + rx * .5, rx * 1.15, rx * .22, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#e2e2e2'; ctx.fillRect(x - rx, y, rx * 2, rx * .45);
+      ctx.fillStyle = '#d6d6d6'; ctx.beginPath(); ctx.ellipse(x, y + rx * .45, rx, rx * .24, 0, 0, Math.PI); ctx.fill();
+      ctx.fillStyle = '#f4f4f4'; ctx.beginPath(); ctx.ellipse(x, y, rx, rx * .24, 0, 0, 7); ctx.fill();
+      ctx.restore();
+      text(['GROUND', 'WHOLE PODS', 'EXTRACTS'][i], x, base + rx * 1.15, wide ? 13 : 11, 700, INK, 'center', a, 2);
+    });
+    // ground cardamom mound
+    if (ap[0] > 0) { const x = xs[0], y = base, h = rx * .85 * ease(seg(p, .2, .45));
+      ctx.save(); ctx.beginPath(); ctx.moveTo(x - rx * .8, y); ctx.bezierCurveTo(x - rx * .45, y - h * .2, x - rx * .25, y - h, x, y - h); ctx.bezierCurveTo(x + rx * .25, y - h, x + rx * .45, y - h * .2, x + rx * .8, y); ctx.closePath();
+      const mg = ctx.createLinearGradient(0, y - h, 0, y); mg.addColorStop(0, '#b3ad82'); mg.addColorStop(1, '#7d7752'); ctx.fillStyle = mg; ctx.fill(); ctx.clip();
+      const R = rng(41); for (let i = 0; i < 160; i++) { ctx.fillStyle = R() > .5 ? 'rgba(60,55,30,.35)' : 'rgba(230,225,190,.35)'; ctx.fillRect(x - rx + R() * rx * 2, y - h + R() * h, 1.4, 1.4); }
+      ctx.restore(); }
+    // extract bottle with falling drop
+    if (ap[2] > 0) { const x = xs[2], y = base - (1 - ap[2]) * 4 * u, bw = rx * .62, bh = rx * 1.05;
+      ctx.save(); ctx.globalAlpha = ap[2];
+      const bg = ctx.createLinearGradient(x - bw / 2, 0, x + bw / 2, 0); bg.addColorStop(0, '#7a3b0c'); bg.addColorStop(.4, '#c26a1e'); bg.addColorStop(1, '#6a320a');
+      ctx.fillStyle = bg; rrect(x - bw / 2, y - bh, bw, bh, bw * .18); ctx.fill();
+      ctx.fillStyle = '#fafafa'; ctx.fillRect(x - bw / 2, y - bh * .62, bw, bh * .34);
+      ctx.fillStyle = GREEN; ctx.fillRect(x - bw / 2, y - bh * .62, bw, bh * .07);
+      text('TIRRA', x, y - bh * .43, Math.max(7, bw * .2), 800, INK, 'center', 1, 1);
+      ctx.fillStyle = INK; rrect(x - bw * .28, y - bh - bw * .35, bw * .56, bw * .38, 3); ctx.fill();
+      ctx.fillStyle = '#2a2a2a'; rrect(x - bw * .16, y - bh - bw * .95, bw * .32, bw * .62, bw * .16); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(x - bw * .34, y - bh * .9, bw * .08, bh * .75);
+      // drop
+      const dt = (time * .7) % 1, dx = x + bw * .95, dy = lerp(y - bh * .9, y - 2, ease(dt));
+      ctx.fillStyle = `rgba(214,140,40,${1 - dt * .3})`; ctx.beginPath(); ctx.moveTo(dx, dy - rx * .14); ctx.quadraticCurveTo(dx + rx * .09, dy, dx, dy + rx * .06); ctx.quadraticCurveTo(dx - rx * .09, dy, dx, dy - rx * .14); ctx.fill();
+      ctx.fillStyle = 'rgba(214,140,40,.5)'; ctx.beginPath(); ctx.ellipse(dx, y - 1, rx * .16 * (.6 + dt * .4), rx * .035, 0, 0, 7); ctx.fill();
+      ctx.restore(); }
+    // whole pods: hero comes from the ruler
+    const { ex, ey: ey0, k } = compareGeom(), ey = ey0 - 12 * k, tr = ease(seg(p, 0, .3));
+    const pw = rx * .5;
+    pod(xs[1] - pw * 1.1, base - pw * .45, pw, .25, .05, ap[1], false);
+    pod(xs[1] + pw * 1.15, base - pw * .4, pw, -.2, -.05, ap[1], false);
+    pod(lerp(ex, xs[1], tr), lerp(ey, base - pw * .85, tr), lerp(8 * k, pw * 1.05, tr), lerp(-Math.PI / 2, -.1, tr), 0, 1, false);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene G — packing                                                  */
+  /* ------------------------------------------------------------------ */
+  function pouch(x, base, w, h, fill, sealed, gusset, label = true, a = 1, streamTime = null) {
+    ctx.save(); ctx.globalAlpha *= a;
+    ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(x, base, w * .62, w * .09, 0, 0, 7); ctx.fill();
+    const top = base - h;
+    ctx.beginPath(); ctx.moveTo(x - w / 2, top + h * .06); ctx.lineTo(x + w / 2, top + h * .06);
+    ctx.quadraticCurveTo(x + w * .53, base - h * .3, x + w * .47, base); ctx.quadraticCurveTo(x, base + w * .05, x - w * .47, base);
+    ctx.quadraticCurveTo(x - w * .53, base - h * .3, x - w / 2, top + h * .06); ctx.closePath();
+    const kg = ctx.createLinearGradient(x - w / 2, 0, x + w / 2, 0); kg.addColorStop(0, '#a8834f'); kg.addColorStop(.45, '#dcbd88'); kg.addColorStop(1, '#a37e4a');
+    ctx.fillStyle = kg; ctx.fill();
+    if (gusset) { ctx.fillStyle = 'rgba(70,45,15,.18)'; ctx.fillRect(x - w / 2, top + h * .06, w * .08, h * .94); ctx.fillRect(x + w * .42, top + h * .06, w * .08, h * .94); }
+    // window showing the pods
+    const wx = x - w * .28, ww = w * .56, wy = top + h * .48, wh = h * .4;
+    ctx.save(); rrect(wx, wy, ww, wh, w * .06); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(wx, wy, ww, wh);
+    const lvl = wy + wh - wh * fill, R = rng(51);
+    for (let i = 0; i < 60; i++) { const px = wx + R() * ww, py = wy + wh - R() * wh; if (py < lvl) continue; pod(px, py, w * .09, R() * 6, (R() - .5) * .3, 1, false); }
+    ctx.restore(); ctx.strokeStyle = 'rgba(80,55,20,.35)'; ctx.lineWidth = 1; rrect(wx, wy, ww, wh, w * .06); ctx.stroke();
+    // label
+    if (label) { ctx.fillStyle = GREEN; ctx.fillRect(x - w / 2 + w * .06, top + h * .17, w * .88, h * .24);
+      fitText('TIRRA', x, top + h * .25, w * .8, w * .15, 800, '#fff', w * .01);
+      fitText('ORIGINS', x, top + h * .34, w * .8, w * .075, 600, 'rgba(255,255,255,.85)', w * .01); }
+    // top seal
+    ctx.fillStyle = sealed ? '#8f6d3d' : 'rgba(0,0,0,0)'; ctx.fillRect(x - w / 2, top, w, h * .06);
+    if (!sealed) { ctx.fillStyle = '#5a4122'; ctx.beginPath(); ctx.ellipse(x, top + h * .06, w / 2, w * .07, 0, 0, 7); ctx.fill(); }
+    else { ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x - w * .45, top + h * .03); ctx.lineTo(x + w * .45, top + h * .03); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.restore();
+  }
+  function ppBag(x, base, w, h, kg, stitch, a = 1) {
+    ctx.save(); ctx.globalAlpha *= a;
+    ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(x, base, w * .6, w * .08, 0, 0, 7); ctx.fill();
+    const top = base - h; ctx.beginPath(); ctx.moveTo(x - w / 2, top); ctx.lineTo(x + w / 2, top);
+    ctx.quadraticCurveTo(x + w * .58, base - h * .45, x + w * .48, base); ctx.quadraticCurveTo(x, base + w * .06, x - w * .48, base);
+    ctx.quadraticCurveTo(x - w * .58, base - h * .45, x - w / 2, top); ctx.closePath();
+    const g = ctx.createLinearGradient(x - w / 2, 0, x + w / 2, 0); g.addColorStop(0, '#dcd8cc'); g.addColorStop(.5, '#f5f3ec'); g.addColorStop(1, '#d4d0c3');
+    ctx.fillStyle = g; ctx.fill(); ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(120,110,90,.16)'; ctx.lineWidth = 1;
+    for (let i = -w; i < w; i += 3) { ctx.beginPath(); ctx.moveTo(x + i, top); ctx.lineTo(x + i, base + 4); ctx.stroke(); }
+    for (let j = top; j < base + 4; j += 3) { ctx.beginPath(); ctx.moveTo(x - w, j); ctx.lineTo(x + w, j); ctx.stroke(); }
+    ctx.restore();
+    ctx.fillStyle = GREEN; rrect(x - w * .32, top + h * .3, w * .64, h * .32, 3); ctx.fill();
+    text('TIRRA', x, top + h * .4, Math.max(7, w * .15), 800, '#fff', 'center', 1, 1);
+    text(kg, x, top + h * .53, Math.max(7, w * .12), 600, 'rgba(255,255,255,.9)', 'center', 1);
+    // stitched top seam
+    ctx.strokeStyle = '#8a7f66'; ctx.lineWidth = Math.max(1.2, w * .02); ctx.setLineDash([w * .05, w * .04]);
+    ctx.beginPath(); ctx.moveTo(x - w * .46, top + h * .05); ctx.lineTo(lerp(x - w * .46, x + w * .46, stitch), top + h * .05); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+  }
+  function carton(x, base, w, h, flaps, tape, a = 1) {
+    ctx.save(); ctx.globalAlpha *= a; const d = w * .22, top = base - h;
+    ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(x + d / 2, base, w * .66, w * .07, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#c49a5e'; ctx.fillRect(x - w / 2, top, w, h);
+    ctx.fillStyle = '#a8834f'; ctx.beginPath(); ctx.moveTo(x + w / 2, top); ctx.lineTo(x + w / 2 + d, top - d * .7); ctx.lineTo(x + w / 2 + d, base - d * .7); ctx.lineTo(x + w / 2, base); ctx.fill();
+    ctx.fillStyle = '#d9b67f'; ctx.beginPath(); ctx.moveTo(x - w / 2, top); ctx.lineTo(x - w / 2 + d, top - d * .7); ctx.lineTo(x + w / 2 + d, top - d * .7); ctx.lineTo(x + w / 2, top); ctx.fill();
+    // flaps folding down
+    const fo = 1 - flaps; if (fo > 0) { ctx.fillStyle = '#e1c28f';
+      ctx.beginPath(); ctx.moveTo(x - w / 2, top); ctx.lineTo(x - w / 2 + d * .5, top - h * .55 * fo); ctx.lineTo(x + w / 2 + d * .5, top - h * .55 * fo); ctx.lineTo(x + w / 2, top); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(80,55,20,.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - w / 2 + d * .5, top - d * .35); ctx.lineTo(x + w / 2 + d * .5, top - d * .35); ctx.stroke();
+    if (tape > 0) { ctx.fillStyle = GREEN; ctx.beginPath(); const t0 = x - w / 2 + d * .5;
+      ctx.moveTo(t0, top - d * .35 - w * .025); ctx.lineTo(t0 + w * tape, top - d * .35 - w * .025); ctx.lineTo(t0 + w * tape, top - d * .35 + w * .025); ctx.lineTo(t0, top - d * .35 + w * .025); ctx.fill(); }
+    ctx.fillStyle = '#fafafa'; ctx.fillRect(x - w * .36, top + h * .28, w * .72, h * .44);
+    ctx.fillStyle = GREEN; ctx.fillRect(x - w * .36, top + h * .28, w * .72, h * .09);
+    fitText('TIRRA ORIGINS', x, top + h * .49, w * .64, w * .085, 800, INK, .5);
+    fitText('GREEN CARDAMOM', x, top + h * .62, w * .64, w * .06, 600, '#5e5e5e');
+    ctx.restore();
+  }
+  function scenePack(p, time) {
+    ctx.fillStyle = LIGHT; ctx.fillRect(0, 0, W, H);
+    const cx = FX(), base = wide ? H * .72 : H * .8;
+    const pull = ease(seg(p, .48, .75));
+    // lineup positions
+    const U = u * 1.08, lx = FX();
+    const items = [{ w: 7, h: 10 }, { w: 10, h: 14 }, { w: 15, h: 11 }, { w: 12, h: 18 }, { w: 15, h: 24 }];
+    const gaps = [5, 5, 8, 5], total = items.reduce((s, i) => s + i.w, 0) + gaps.reduce((a, b) => a + b, 0); let x = lx - total * U / 2;
+    items.forEach((it, i) => { it.x = x + it.w * U / 2; x += (it.w + (gaps[i] || 0)) * U; });
+    // phase 1: big pouch filling
+    const bw = wide ? 26 * u : 34 * u, bh = bw * 1.35, fill = ease(seg(p, .04, .38)), sealed = p > .42;
+    const px = lerp(cx, items[1].x, pull), pbase = lerp(base, base, pull), pw = lerp(bw, items[1].w * U, pull), ph = lerp(bh, items[1].h * U, pull);
+    // pods pouring
+    if (p < .42) { const R = rng(61), top = base - bh;
+      for (let i = 0; i < 46; i++) { const f = (R() + time * .9) % 1, y = lerp(wide ? -H * .05 : H * .4, top + bh * .08, f), xx = cx + (R() - .5) * bw * .35;
+        pod(xx, y, bw * .085, f * 6 + i, (R() - .5) * .3, clamp((.42 - p) * 20) * (wide ? 1 : clamp(f * 5)), false); } }
+    if (p > .38 && p < .48) { const fl = 1 - Math.abs(p - .43) / .05; ctx.fillStyle = `rgba(3,139,69,${.25 * fl})`; ctx.fillRect(px - pw / 2 - 6, base - ph - 6, pw + 12, ph * .1); }
+    // other packs rise into the line-up
+    const rise = i => ease(seg(p, .55 + i * .06, .7 + i * .06));
+    const r0 = rise(0); if (r0 > 0) pouch(items[0].x, base + (1 - r0) * 6 * u, items[0].w * U, items[0].h * U, 1, true, false, true, r0);
+    const r2 = rise(1); if (r2 > 0) carton(items[2].x, base + (1 - r2) * 6 * u, items[2].w * U, items[2].h * U, ss(.72, .82, p), ease(seg(p, .8, .9)), r2);
+    const r3 = rise(2); if (r3 > 0) ppBag(items[3].x, base + (1 - r3) * 6 * u, items[3].w * U, items[3].h * U, '25 kg', ease(seg(p, .78, .9)), r3);
+    const r4 = rise(3); if (r4 > 0) ppBag(items[4].x, base + (1 - r4) * 6 * u, items[4].w * U, items[4].h * U, '50 kg', ease(seg(p, .84, .96)), r4);
+    pouch(px, pbase, pw, ph, fill, sealed, true, true, 1);
+    const la = ss(.8, .92, p);
+    [['1 kg', 'pouch'], ['5 kg', 'pouch'], ['Carton', '10 / 20 kg'], ['25 kg', 'PP bag'], ['50 kg', 'PP / jute bag']].forEach(([l1, l2], i) => {
+      const x = items[i].x + (i === 2 ? items[2].w * U * .1 : 0), fs = wide ? 12 : 10;
+      text(l1, x, base + 4.5 * u, fs, 700, INK, 'center', la); text(l2, x, base + 4.5 * u + fs * 1.35, fs - 1, 500, '#5E5E5E', 'center', la); });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene H — warehouse to truck (side view)                           */
+  /* ------------------------------------------------------------------ */
+  function truckSide(x, gy, s, wheelRot, doors) {
+    // x = rear of trailer, s = scale (container length)
+    const L = s, CH = s * .36, chassis = gy - s * .07;
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(x + L * .62, gy + 2, L * .7, s * .03, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#2b2b2b'; ctx.fillRect(x, chassis - s * .02, L * 1.04, s * .035);
+    // container
+    const cy0 = chassis - s * .02 - CH;
+    const cg = ctx.createLinearGradient(0, cy0, 0, cy0 + CH); cg.addColorStop(0, '#04a352'); cg.addColorStop(1, '#02703a');
+    ctx.fillStyle = cg; ctx.fillRect(x, cy0, L, CH);
+    ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1;
+    for (let i = 1; i < 34; i++) { ctx.beginPath(); ctx.moveTo(x + i * L / 34, cy0 + 2); ctx.lineTo(x + i * L / 34, cy0 + CH - 2); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(x, cy0, L, CH * .05); ctx.fillRect(x, cy0 + CH * .95, L, CH * .05);
+    text('TIRRA ORIGINS', x + L * .5, cy0 + CH * .5, Math.max(9, s * .075), 800, '#fff', 'center', 1, s * .006);
+    // open rear doors
+    if (doors > 0) { ctx.fillStyle = '#025f31'; ctx.fillRect(x - L * .09 * doors, cy0, L * .09 * doors, CH); ctx.fillStyle = '#1a1a1a'; ctx.fillRect(x, cy0 + 2, L * .02, CH - 4); }
+    // cab
+    const cx0 = x + L * 1.02, cw = s * .27, ch = s * .4;
+    ctx.fillStyle = '#e9e9e9'; rrect(cx0, chassis - ch, cw, ch, s * .03); ctx.fill();
+    ctx.fillStyle = '#ffffff'; rrect(cx0 + cw * .05, chassis - ch * .97, cw * .9, ch * .6, s * .025); ctx.fill();
+    ctx.fillStyle = '#2b3a44'; ctx.beginPath(); ctx.moveTo(cx0 + cw * .45, chassis - ch * .9); ctx.lineTo(cx0 + cw * .92, chassis - ch * .9); ctx.lineTo(cx0 + cw * .97, chassis - ch * .55); ctx.lineTo(cx0 + cw * .45, chassis - ch * .55); ctx.fill();
+    ctx.fillStyle = GREEN; ctx.fillRect(cx0, chassis - ch * .32, cw, ch * .06);
+    ctx.fillStyle = '#c6c6c6'; ctx.fillRect(cx0 + cw * .95, chassis - ch * .22, cw * .08, ch * .2);
+    ctx.fillStyle = '#ffd36b'; ctx.fillRect(cx0 + cw * .97, chassis - ch * .3, cw * .05, ch * .06);
+    // wheels
+    [x + L * .12, x + L * .26, x + L * .82, cx0 + cw * .7].forEach(wx => {
+      const r = s * .055; ctx.fillStyle = '#1b1b1b'; ctx.beginPath(); ctx.arc(wx, gy - r, r, 0, 7); ctx.fill();
+      ctx.fillStyle = '#9a9a9a'; ctx.beginPath(); ctx.arc(wx, gy - r, r * .45, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#5e5e5e'; ctx.lineWidth = 1.5; for (let k = 0; k < 3; k++) { const a = wheelRot + k * 2.09; ctx.beginPath(); ctx.moveTo(wx, gy - r); ctx.lineTo(wx + Math.cos(a) * r * .42, gy - r + Math.sin(a) * r * .42); ctx.stroke(); }
+    });
+    ctx.restore();
+    return { cabFront: cx0 + cw };
+  }
+  function sceneTruck(p, time) {
+    ctx.fillStyle = LIGHT; ctx.fillRect(0, 0, W, H);
+    const gy = wide ? H * .7 : H * .74, s = wide ? 40 * u : 40 * u;
+    const drive = Math.pow(ease(seg(p, .48, 1)), 1.5) * W * 1.1, camX = drive * .82;
+    // giant background type, like the reference's "OUR SERVICES"
+    ctx.save(); ctx.font = `800 ${wide ? 20 * u : 16 * u}px ${FONT}`; ctx.fillStyle = '#ebebeb'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('SOIL TO SHIPMENT', W * .25 - p * W * .5, gy - s * .12); ctx.restore();
+    // ground + road markings
+    ctx.fillStyle = '#e4e4e4'; ctx.fillRect(0, gy, W, H - gy);
+    ctx.strokeStyle = '#cfcfcf'; ctx.lineWidth = 3; ctx.setLineDash([24, 22]); ctx.lineDashOffset = camX;
+    ctx.beginPath(); ctx.moveTo(0, gy + (H - gy) * .45); ctx.lineTo(W, gy + (H - gy) * .45); ctx.stroke(); ctx.setLineDash([]);
+    // warehouse
+    const whx = (wide ? LB : W * .03) - camX, whw = s * .9, whh = s * .55;
+    ctx.fillStyle = '#d9d9d9'; ctx.fillRect(whx, gy - whh, whw, whh);
+    ctx.fillStyle = '#c4c4c4'; ctx.beginPath(); ctx.moveTo(whx - s * .03, gy - whh); ctx.lineTo(whx + whw / 2, gy - whh - s * .12); ctx.lineTo(whx + whw + s * .03, gy - whh); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.06)'; for (let i = 1; i < 14; i++) { ctx.beginPath(); ctx.moveTo(whx + i * whw / 14, gy - whh); ctx.lineTo(whx + i * whw / 14, gy); ctx.stroke(); }
+    const dx = whx + whw * .55, dw = whw * .36, dh = whh * .62;
+    ctx.fillStyle = '#2d2d2d'; ctx.fillRect(dx, gy - dh, dw, dh);
+    ctx.fillStyle = '#9a9a9a'; ctx.fillRect(dx, gy - dh, dw, dh * .18 * (1 + ss(.42, .5, p) * 4.5));
+    ctx.fillStyle = GREEN; ctx.fillRect(whx + whw * .06, gy - whh * .84, whw * .46, whh * .16);
+    text('TIRRA ORIGINS', whx + whw * .29, gy - whh * .79, Math.max(7, s * .026), 800, '#fff', 'center', 1, .5);
+    text('WAREHOUSE', whx + whw * .29, gy - whh * .72, Math.max(6, s * .02), 600, 'rgba(255,255,255,.85)', 'center', 1, 1);
+    // truck parked with rear at the door
+    const tx = dx + dw + s * .05 + drive;
+    const doors = 1 - ss(.38, .45, p);
+    // cartons sliding from warehouse into the container
+    for (let i = 0; i < 6; i++) { const f = ease(seg(p, .06 + i * .05, .16 + i * .05)); if (f <= 0 || f >= 1) continue;
+      const bx = lerp(dx + dw * .2, tx + s * .05, f), bsz = s * .08;
+      carton(bx, gy - s * .07 - s * .02, bsz, bsz * .8, 1, 1, 1); }
+    truckSide(tx, gy, s, -drive / (s * .055), doors);
+    // exhaust
+    if (drive > 1) { for (let i = 0; i < 5; i++) { const f = (time * 1.4 + i / 5) % 1; ctx.fillStyle = `rgba(150,150,150,${.25 * (1 - f)})`;
+      ctx.beginPath(); ctx.arc(tx - f * s * .25, gy - s * .05 - f * s * .05, s * (.015 + f * .03), 0, 7); ctx.fill(); } }
+    if (wide) { const sc = ctx.createLinearGradient(0, 0, LB * 1.05, 0); sc.addColorStop(0, 'rgba(247,247,247,.95)'); sc.addColorStop(.75, 'rgba(247,247,247,.8)'); sc.addColorStop(1, 'rgba(247,247,247,0)'); ctx.fillStyle = sc; ctx.fillRect(0, 0, LB * 1.05, gy); }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene I — top-down road, fork to port / airport                    */
+  /* ------------------------------------------------------------------ */
+  function bez(p0, p1, p2, p3, n = 60) { const out = []; for (let i = 0; i <= n; i++) { const t = i / n, a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, c = 3 * (1 - t) * t * t, d = t ** 3;
+    out.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return out; }
+  function at(poly, f) { let L = 0; const seg = []; for (let i = 1; i < poly.length; i++) { const l = Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]); seg.push(l); L += l; }
+    let d = clamp(f) * L; for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const t = seg[i] ? d / seg[i] : 0, a = poly[i], b = poly[i + 1];
+      return { x: lerp(a[0], b[0], t), y: lerp(a[1], b[1], t), ang: Math.atan2(b[1] - a[1], b[0] - a[0]) }; } d -= seg[i]; } }
+  function sceneRoad(p) {
+    ctx.fillStyle = '#efefef'; ctx.fillRect(0, 0, W, H);
+    const fork = [W * (wide ? .62 : .55), H * (wide ? .5 : .66)];
+    const main = bez([wide ? LB * .8 : -W * .05, H * 1.1], [wide ? LB * .85 : W * .05, H * .7], [fork[0] - W * .15, fork[1]], fork);
+    const port = bez(fork, [fork[0] + W * .12, fork[1]], [W * .85, H * (wide ? .25 : .5)], [W * 1.1, H * (wide ? .12 : .44)]);
+    const air = bez(fork, [fork[0] + W * .12, fork[1]], [W * .85, H * (wide ? .72 : .82)], [W * 1.1, H * (wide ? .78 : .88)]);
+    const road = (poly, w) => { ctx.beginPath(); poly.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.lineWidth = w; ctx.stroke(); };
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const rw = wide ? 9 * u : 11 * u;
+    ctx.strokeStyle = '#d8d8d8'; [main, port, air].forEach(r => road(r, rw + 10));
+    ctx.strokeStyle = INK; [main, port, air].forEach(r => road(r, rw));
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.setLineDash([14, 14]); [main, port, air].forEach(r => road(r, 2)); ctx.setLineDash([]);
+    pill('SEA PORT', W * .82, H * (wide ? .13 : .4), wide ? 13 : 11, GREEN, '#fff', ss(.15, .3, p));
+    pill('AIRPORT', W * .8, H * (wide ? .86 : .95), wide ? 13 : 11, INK, '#fff', ss(.2, .35, p));
+    // truck (top-down)
+    const f = ease(seg(p, 0, 1)), route = f < .55 ? at(main, f / .55) : at(port, (f - .55) / .45);
+    const L = wide ? 13 * u : 15 * u, Wd = L * .3;
+    ctx.save(); ctx.translate(route.x, route.y); ctx.rotate(route.ang);
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-L / 2 + 3, -Wd / 2 + 4, L * 1.2, Wd);
+    ctx.fillStyle = GREEN; ctx.fillRect(-L / 2, -Wd / 2, L, Wd);
+    ctx.strokeStyle = 'rgba(0,0,0,.2)'; for (let i = 1; i < 10; i++) { ctx.beginPath(); ctx.moveTo(-L / 2 + i * L / 10, -Wd / 2); ctx.lineTo(-L / 2 + i * L / 10, Wd / 2); ctx.stroke(); }
+    ctx.fillStyle = '#f2f2f2'; rrect(L / 2 + 2, -Wd * .45, L * .2, Wd * .9, 3); ctx.fill();
+    ctx.fillStyle = '#2b3a44'; ctx.fillRect(L / 2 + L * .15, -Wd * .38, L * .04, Wd * .76);
+    ctx.restore();
+    // second truck to the airport with cartons (white box)
+    const g2 = ease(seg(p, .2, 1)), r2 = g2 < .5 ? at(main, g2 / .5 * .9) : at(air, (g2 - .5) / .5);
+    if (g2 > 0) { ctx.save(); ctx.translate(r2.x, r2.y); ctx.rotate(r2.ang); const l2 = L * .7, w2 = Wd * .95;
+      ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(-l2 / 2 + 3, -w2 / 2 + 4, l2 * 1.25, w2);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-l2 / 2, -w2 / 2, l2, w2); ctx.fillStyle = GREEN; ctx.fillRect(-l2 / 2, -w2 / 2, l2, w2 * .18);
+      ctx.fillStyle = '#d0d0d0'; rrect(l2 / 2 + 2, -w2 * .45, l2 * .25, w2 * .9, 3); ctx.fill(); ctx.restore(); }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Scene J — container ship top-down, plane overhead                  */
+  /* ------------------------------------------------------------------ */
+  function sceneOcean(p, time) {
+    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0f5a49'); g.addColorStop(1, '#05302a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // wave texture
+    const R = rng(71); ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1.4;
+    for (let i = 0; i < 90; i++) { const x = R() * W, y = ((R() * H + time * 12 * (0.5 + R())) % (H + 40)) - 20, l = 10 + R() * 26;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + l / 2, y - 4, x + l, y); ctx.stroke(); }
+    // coastline in one corner: top-right on wide screens, bottom-left on phones
+    (function coast() {
+      ctx.save();
+      if (wide) { ctx.translate(W, 0); ctx.scale(-1, 1); } else { ctx.translate(0, H); ctx.scale(1, -1); }
+      const a = wide ? W * .2 : W * .42, b = wide ? H * .36 : H * .2;
+      const edge = () => { ctx.moveTo(a, 0); ctx.bezierCurveTo(a * .85, b * .35, a * .45, b * .55, a * .25, b * .8); ctx.quadraticCurveTo(a * .12, b * .95, 0, b); };
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 4.5 * u; ctx.beginPath(); edge(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(120,200,180,.35)'; ctx.lineWidth = 3 * u; ctx.beginPath(); edge(); ctx.stroke();
+      ctx.strokeStyle = '#e3d1a0'; ctx.lineWidth = 1.8 * u; ctx.beginPath(); edge(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(a, 0); ctx.bezierCurveTo(a * .85, b * .35, a * .45, b * .55, a * .25, b * .8); ctx.quadraticCurveTo(a * .12, b * .95, 0, b); ctx.closePath();
+      const lg = ctx.createLinearGradient(0, 0, a, b); lg.addColorStop(0, '#1d5533'); lg.addColorStop(1, '#3f7c51'); ctx.fillStyle = lg; ctx.fill();
+      const R5 = rng(91);
+      for (let i = 0; i < 26; i++) { const t = R5(), k = .25 + R5() * .6;
+        const x = (a * (1 - t) * .95) * k, y = (b * t * .95) * k; ctx.fillStyle = i % 3 ? '#2b6a40' : '#174a2c';
+        ctx.beginPath(); ctx.arc(x + u, y + u, u * (1.1 + R5() * 1.4), 0, 7); ctx.fill(); }
+      ctx.restore();
+    })();
+    const sx = FX(), L = wide ? Math.min(78 * u, H * .8) : Math.min(78 * u, H * .5), Bw = L * .17;
+    const sy = lerp(H + L * .6, wide ? H * .52 : H - L * .45, ease(seg(p, 0, .75))) - Math.sin(time * .6) * 2;
+    // wake
+    ctx.save(); ctx.translate(sx, sy);
+    const wk = ctx.createLinearGradient(0, L * .3, 0, L * 1.3); wk.addColorStop(0, 'rgba(255,255,255,.55)'); wk.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = wk; ctx.beginPath(); ctx.moveTo(-Bw * .45, L * .45); ctx.lineTo(-Bw * 1.6, L * 1.4); ctx.lineTo(Bw * 1.6, L * 1.4); ctx.lineTo(Bw * .45, L * .45); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, -L * .52); ctx.quadraticCurveTo(-Bw * .9, -L * .2, -Bw * 2.4, L * .6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -L * .52); ctx.quadraticCurveTo(Bw * .9, -L * .2, Bw * 2.4, L * .6); ctx.stroke();
+    // hull
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(Bw * .15, L * .05, Bw * .6, L * .52, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, -L * .5); ctx.quadraticCurveTo(Bw * .55, -L * .38, Bw * .5, -L * .2); ctx.lineTo(Bw * .5, L * .46); ctx.quadraticCurveTo(0, L * .52, -Bw * .5, L * .46);
+    ctx.lineTo(-Bw * .5, -L * .2); ctx.quadraticCurveTo(-Bw * .55, -L * .38, 0, -L * .5); ctx.fillStyle = '#1e1e1e'; ctx.fill();
+    ctx.fillStyle = '#a8322d'; ctx.beginPath(); ctx.moveTo(0, -L * .47); ctx.quadraticCurveTo(Bw * .44, -L * .36, Bw * .42, -L * .22); ctx.lineTo(-Bw * .42, -L * .22); ctx.quadraticCurveTo(-Bw * .44, -L * .36, 0, -L * .47); ctx.fill();
+    // containers
+    const cols = 4, rows = 15, cw = Bw * .84 / cols, chh = L * .58 / rows, pal = ['#d6452f', '#2f6fd6', '#f0a12a', '#038B45', '#e8e8e8', '#1f9aa6', '#038B45', '#c23d6b', '#f0c419'];
+    const R2 = rng(81);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (r === 7) continue; const x = -Bw * .42 + c * cw, y = -L * .2 + r * chh;
+      ctx.fillStyle = pal[Math.floor(R2() * pal.length)]; ctx.fillRect(x + 1, y + 1, cw - 2, chh - 2);
+      ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(x + 1, y + chh - 3, cw - 2, 2); }
+    // bridge
+    ctx.fillStyle = '#f4f4f4'; ctx.fillRect(-Bw * .44, L * .39, Bw * .88, L * .045);
+    ctx.fillStyle = '#2b3a44'; ctx.fillRect(-Bw * .4, L * .395, Bw * .8, L * .01);
+    ctx.restore();
+    // plane shadow crossing overhead
+    const pf = (seg(p, .2, 1) * 1.2 + time * .02) % 1.2;
+    if (p > .2) { const px = lerp(-W * .1, W * 1.1, pf), py = wide ? lerp(H * .85, H * .05, pf) : lerp(H * 1.02, H * .55, pf), ps = wide ? 9 * u : 11 * u;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(-Math.atan2(H * .8, W * 1.2) + Math.PI / 2); ctx.fillStyle = 'rgba(255,255,255,.92)';
+      ctx.beginPath(); ctx.ellipse(0, 0, ps * .08, ps * .6, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, -ps * .1); ctx.lineTo(ps * .7, ps * .12); ctx.lineTo(ps * .7, ps * .2); ctx.lineTo(0, ps * .08); ctx.lineTo(-ps * .7, ps * .2); ctx.lineTo(-ps * .7, ps * .12); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, ps * .42); ctx.lineTo(ps * .25, ps * .55); ctx.lineTo(-ps * .25, ps * .55); ctx.closePath(); ctx.fill();
+      ctx.restore(); }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Timeline                                                           */
+  /* ------------------------------------------------------------------ */
+  // insert a sourcing beat after the origin: everything after A moves later by G
+  const A = 0.115, G = 0.09, M = x => (x <= A ? x : x + G) / (1 + G);
+  let T = 0;
+  const SCENES = [
+    [sceneHills,   0.000, 0.150],
+    [scenePanicle, 0.120, 0.250],
+    [sceneProcess, 0.235, 0.345],
+    [sceneSieve,   0.335, 0.450],
+    [sceneCompare, 0.440, 0.545],
+    [sceneForms,   0.535, 0.635],
+    [scenePack,    0.625, 0.765],
+    [sceneTruck,   0.755, 0.885],
+    [sceneRoad,    0.875, 0.950],
+    [sceneOcean,   0.940, 1.001],
+  ].map(([fn, a, b]) => [fn, M(a), b > 1 ? 1.001 : M(b)]);
+  const DARK = t => (t > M(.14) && t < M(.243)) || t > M(.947);
+  const STEPS = [[.17, .24], [.24, .27], [.27, .31], [.31, .345], [.345, .45], [.45, .62], [.625, .765]].map(([a, b]) => [M(a), M(b)]);
+  caps.forEach(el => { if (el.dataset.abs) return; const a = +el.dataset.in, b = +el.dataset.out;
+    if (a > 0) el.dataset.in = M(a); if (b < 1) el.dataset.out = M(b); });
+
+  function render(t, time) {
+    T = t; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    SCENES.forEach(([fn, a, b], i) => {
+      if (t < a - .0001 || t > b) return;
+      const fadeIn = i === 0 ? 1 : ss(a, a + (SCENES[i - 1][2] - a), t);
+      const p = seg(t, a, b);
+      ctx.save(); ctx.globalAlpha = fadeIn; fn(p, time); ctx.restore();
+    });
+    sec.classList.toggle('is-dark', DARK(t));
+    caps.forEach(el => { const a = +el.dataset.in, b = +el.dataset.out;
+      const o = (a <= 0 ? 1 : ss(a - .012, a, t)) * (b >= 1 ? 1 : 1 - ss(b, b + .012, t));
+      el.style.opacity = o; const sh = (1 - o) * 26;
+      el.style.transform = mobileMQ.matches ? `translateY(${sh}px)` : `translateY(calc(-50% + ${sh}px))`; });
+    const si = STEPS.findIndex(([a, b]) => t >= a && t < b);
+    stepsEl.classList.toggle('show', t > M(.17) && t < M(.765) && !(t > M(.535) && t < M(.625)));
+    steps.forEach((s, i) => { s.classList.toggle('on', i === si); s.classList.toggle('done', si > -1 && i < si); });
+    hint.style.opacity = t < .02 ? .6 : 0;
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = stage.clientWidth; H = stage.clientHeight; wide = W / H > 1.1 && W >= 900;
+    LB = wide ? Math.min(W * .46, W * .06 + Math.min(496, W * .38) + 30) : 0;
+    u = wide ? Math.min(H, (W - LB)) / 100 : Math.min(W, H * .6) / 100;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    buildScene();
+  }
+  // ---- autoplay clock: whole story loops every DURATION seconds ----
+  const DURATION = 80, HOLD = 3;
+  let clock = 0, last = 0, playing = !reduce;
+  const bar = sec.querySelector('.ts-bar'), pp = sec.querySelector('.ts-pp');
+  pp.addEventListener('click', () => { playing = !playing; pp.textContent = playing ? '❚❚' : '▶'; pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); });
+  function loop(now) {
+    const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+    if (visible) {
+      if (playing) clock = (clock + dt) % (DURATION + HOLD);
+      cur = Math.min(1, clock / DURATION);
+      render(cur, now / 1000);
+      bar.style.width = (cur * 100) + '%';
+    }
+    requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(sec);
+  addEventListener('resize', resize);
+  resize(); requestAnimationFrame(loop);
+
+  // for testing: window.__tsRender(t) draws a given progress
+  window.__tsSeek = t => { clock = t * DURATION; };
+})();
+/* =================== COPY TO HERE ▲ (JS) =================== */
+</script>
+</body>
+</html>
